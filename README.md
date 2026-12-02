@@ -1,64 +1,52 @@
 # Retail-Analytics-Project
-import os
 
-# Create main project folder
-project_folder = "Customer_Churn_Prediction"
+# Retail Sales Analysis (Internship Mini Project)
 
-os.makedirs(project_folder, exist_ok=True)
+Analysis of a retail sales dataset (3,000 orders, Jan 2024 to Dec 2025) using Python, Pandas, SQL (MySQL) and Power BI.
 
-# README content
-readme_content = """# Customer Churn Prediction
+**Questions answered:** What is happening with the company's sales? Who are its most valuable customers?
 
-## Project Overview
-A Machine Learning project to predict customer churn.
+## Files
 
-## Business Problem
-Customer churn can cause revenue loss.
+- `Retail_Business_Analysis_Messy_3000.csv`: raw data
+- `Data_Cleaning.py`: cleans the raw data
+- `Data_transformation.py`: adds new analysis columns
+- `Sales_EDA.ipynb`: sales, customer and product analysis
+- `Retail_SQL_Analysis.sql`: the same analysis in SQL (21 queries)
+- `KPI_Calculations.ipynb`: management KPIs (revenue, profit, orders, customers, AOV, margin, growth)
+- `Data_Modelling.pbix`: Power BI file with the data model and two dashboard pages (open with Power BI Desktop)
+- `MiniProject.py`: data understanding
 
-## Objectives
-- Analyze customer data.
-- Identify churn patterns.
-- Build classification models.
-- Predict customer churn.
+## How to Run
 
-## Tools and Technologies
-- Python
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Jupyter Notebook
+1. `pip install pandas numpy matplotlib jupyter`
+2. Run `Data_Cleaning.py`, then `Data_transformation.py`
+3. Open `Sales_EDA.ipynb` or `KPI_Calculations.ipynb` and click Run All
+4. For SQL: load `transformed_retail_sales.csv` into a MySQL 8.0 table named `sales` (database `retail_db`) and run `Retail_SQL_Analysis.sql` in MySQL Workbench
 
-## Machine Learning Models
-- Logistic Regression
-- Decision Tree
-- Random Forest
+## Power BI
 
-## Evaluation Metrics
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
+`Data_Modelling.pbix` has the data model (one fact table, `Fact_Sales`, with `Dim_Customer`, `Dim_Product` and `Dim_Date`) and two dashboard pages: an Executive Dashboard (KPI cards, revenue and profit trends, category, region and top product charts) and a Customer & Product Analysis page (rankings, segments, drill-down and filters).
 
-## Final Model
-Tuned Random Forest Pipeline.
+## Key Findings
+
+- Sales Rs 12.05 crore, profit Rs 1.29 crore (10.7% margin).
+- In 2025 sales fell 4.6% but profit fell 23.5%. The West region's margin dropped from 13.2% to 7.4%, which explains over half of the profit decline.
+- Technology gives 79% of sales and profit. The top 10 products give 90% of sales.
+- 22.6% of orders lost money, at every discount level equally, so discounts are not the cause.
+- Phones lost Rs 42.4 lakh of revenue (Smartphone down 37%). Laser Printer sells a lot at a low margin (8.1%).
+- 20 customers, no one above 6.3% of revenue. 13 of 20 spent less in 2025.
+- The SQL queries give the same results as the Python analysis.
+
+## KPIs
+
+Revenue Rs 12.05 crore | Profit Rs 1.29 crore | Orders 2,965 | Customers 20 | Average order value Rs 40,626 | Profit margin 10.7% | Revenue growth -4.6% (2025 vs 2024)
 
 ## Limitations
-- Feature importance does not prove causation.
-- Correlated variables affect interpretation.
-- Predictions are not guaranteed outcomes.
-- Data quality affects reliability.
 
-## Future Scope
-- Improve model performance.
-- Build interactive dashboards.
-- Deploy the model.
-"""
+Practice dataset with 20 customers and no cost data, so the analysis shows where profit fell but not why.
 
-# Save README file
-readme_path = os.path.join(project_folder, "README.md")
+## Progress
 
-with open(readme_path, "w", encoding="utf-8") as file:
-    file.write(readme_content)
-
-print("README.md created successfully!")
+Day 22 Data understanding | Day 25 Sales EDA | Day 26 Customer analysis | Day 27 Product analysis | Day 28 SQL analysis | Day 29 KPIs | Day 30 Power BI data model | Day 31 Executive dashboard | Day 32 Customer & product dashboard | Day 33 Business insights | Day 34 Business recommendations
+y!")
